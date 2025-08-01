@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="support.css">
+</head>
+<body>
+    <div class="support-container">
+        <header class="support-header">
+            <h1><i class="fas fa-headset"></i> Help & Support</h1>
+            <p>Find answers to common questions or contact our support team</p>
+        </header>
+
+        <div class="support-search">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search help articles...">
+            </div>
+        </div>
+
+        <div class="support-sections">
+            <section class="help-categories">
+                <h2>Help Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Account Help</h3>
+                        <p>Manage your account settings and profile</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-lock"></i>
+                        <h3>Security</h3>
+                        <p>Password reset and security questions</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Billing</h3>
+                        <p>Payments, subscriptions and invoices</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>App Help</h3>
+                        <p>Mobile app troubleshooting</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I reset my password?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>To reset your password, go to the login page and click "Forgot Password". Enter your email address and follow the instructions sent to your inbox.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Where can I update my payment information?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can update your payment details in the Billing section of your account settings. Navigate to "Payment Methods" to add or edit your information.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I contact customer support?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can reach our support team 24/7 through the contact form below or by emailing support@example.com. Average response time is 2 hours.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is there a mobile app available?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! Our mobile app is available for both iOS and Android devices. You can download it from the App Store or Google Play Store.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h2>Contact Support</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Other Ways to Reach Us</h3>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>teamaranyu@gmail.com</p>
+                                <p class="info-description">For general inquiries and support</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+919959678129</p>
+                                <p class="info-description">Mon-Fri, 9am-5pm EST</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-comment-dots"></i>
+                            <div>
+                                <h4>Live Chat</h4>
+                                <p>Available 24/7</p>
+                                <p class="info-description">Click the chat icon in the corner</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>265J+CHJ, Gaigolupadu, Sarpavaram, Kakinada</p>
+                                <p class="info-description">Andhra Pradesh 533005</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <h3>Send us a message</h3>
+                        <p class="form-intro">Fill out the form below and we'll get back to you within 24 hours</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                                <span class="error-message" id="name-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                <span class="error-message" id="email-error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject <span class="required">*</span></label>
+                            <select id="subject" name="subject" required>
+                                <option value="">-- Please select --</option>
+                                <option value="account">Account Help</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="feedback">Product Feedback</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                            <span class="error-message" id="subject-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Please describe your issue in detail..."></textarea>
+                            <span class="error-message" id="message-error"></span>
+                            <p class="field-hint">Minimum 30 characters required</p>
+                        </div>
+                        
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        
+                        <div class="form-status" id="form-status"></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="./support.js"></script>
+</body>
+</html>

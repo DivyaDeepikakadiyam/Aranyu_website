@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Booking - Maredumilli Eco Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./roombookings.css">
+</head>
+<body>
+    <div class="booking-container">
+        <!-- Room Details Section -->
+        <section class="room-details-section">
+            <div class="room-gallery">
+                <div class="main-image">
+                    <img id="mainRoomImage" src="" alt="Room Image">
+                </div>
+                <div class="thumbnail-container" id="thumbnailContainer">
+                    <!-- Thumbnails will be added dynamically -->
+                </div>
+            </div>
+
+            <div class="room-info">
+                <h1 id="roomTitle">Loading Room Details...</h1>
+                <div class="room-meta">
+                    <span class="room-type" id="roomCategory">Loading...</span>
+                    <span class="room-rating" id="roomRating"><i class="fas fa-star"></i> Loading...</span>
+                    <span class="availability-badge" id="currentRoomAvailability">Checking availability...</span>
+                </div>
+
+                <div class="room-description">
+                    <p id="roomDescription">Loading room description...</p>
+                    <div class="room-quantity">
+                        <h3>Room Configuration</h3>
+                        <ul id="roomConfig">
+                            <!-- Will be filled by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="room-highlights">
+                    <h3>Room Highlights</h3>
+                    <ul id="roomHighlights">
+                        <!-- Will be filled by JS -->
+                    </ul>
+                </div>
+
+                <div class="room-facilities">
+                    <h3>Facilities</h3>
+                    <div class="facilities-grid" id="facilitiesGrid">
+                        <!-- Will be filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section class="booking-form-section">
+            <div class="price-summary">
+                <h2>Price Summary</h2>
+                <div class="price-details" id="priceDetails">
+                    <!-- Will be filled by JS -->
+                </div>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+                <h2>Book Your Stay</h2>
+                
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required>
+                    <div class="error-message" id="checkInError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" required>
+                    <div class="error-message" id="checkOutError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rooms">Number of Rooms</label>
+                    <select id="rooms" required>
+                        <option value="1">1 Room</option>
+                        <option value="2">2 Rooms</option>
+                        <option value="3">3 Rooms</option>
+                        <option value="4">4 Rooms</option>
+                    </select>
+                    <div class="error-message" id="roomsError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests">Guests per Room</label>
+                    <select id="guests" required>
+                        <option value="1">1 Adult</option>
+                        <option value="2" selected>2 Adults</option>
+                        <option value="3">3 Adults</option>
+                        <option value="4">4 Adults</option>
+                    </select>
+                    <div class="error-message" id="guestsError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="children">Children (below 12)</label>
+                    <select id="children">
+                        <option value="0" selected>0 Children</option>
+                        <option value="1">1 Child</option>
+                        <option value="2">2 Children</option>
+                    </select>
+                    <div class="error-message" id="childrenError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Any special requests?"></textarea>
+                    <div class="error-message" id="specialRequestsError"></div>
+                </div>
+                
+                <h3>Guest Information</h3>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" required placeholder="Enter your full name">
+                    <div class="error-message" id="fullNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address*</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number*</label>
+                    <input type="tel" id="phone" required placeholder="Enter 10-digit phone number">
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+                
+
+                
+                <!-- Terms and Conditions Checkbox -->
+                <div class="form-group terms-checkbox">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <label for="termsCheckbox">I agree to the <a href="#" id="termsLink">Terms and Conditions</a></label>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Complete Booking</button>
+            </form>
+            
+            <!-- Form Errors Container -->
+            <div id="formErrors" class="form-errors"></div>
+        </section>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Booking Confirmed!</h2>
+            <p>Your reservation at Maredumilli Eco Resort has been confirmed.</p>
+            <div class="confirmation-details">
+                <p><strong>Booking ID:</strong> <span id="bookingId">RES-2023-45678</span></p>
+                <p><strong>Room:</strong> <span id="confirmedRoom">Loading...</span></p>
+                <p><strong>Rooms Booked:</strong> <span id="confirmedRooms">1</span></p>
+                <p><strong>Check-in:</strong> <span id="confirmedCheckIn">Loading...</span></p>
+                <p><strong>Check-out:</strong> <span id="confirmedCheckOut">Loading...</span></p>
+                <p><strong>Guests:</strong> <span id="confirmedGuests">2 Adults</span></p>
+                <p><strong>Total:</strong> <span id="confirmedTotal">₹0</span></p>
+            </div>
+            <button id="printBooking" class="print-btn"><i class="fas fa-print"></i> Print Confirmation</button>
+            <button id="backToHome" class="home-btn"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Terms and Conditions</h2>
+            <div class="terms-content">
+                <h3>Booking Policy</h3>
+                <p>1. All bookings require a valid credit card guarantee.</p>
+                <p>2. Full payment is required at the time of booking.</p>
+                <p>3. Cancellations made 7 days or more prior to arrival will receive a full refund.</p>
+                <p>4. Cancellations made within 7 days of arrival will forfeit the first night's stay.</p>
+                
+                <h3>Check-in/Check-out</h3>
+                <p>1. Check-in time is 2:00 PM. Early check-in is subject to availability.</p>
+                <p>2. Check-out time is 11:00 AM. Late check-out may be available for an additional fee.</p>
+                
+                <h3>General Policies</h3>
+                <p>1. Smoking is prohibited in all rooms. A cleaning fee of ₹5000 will be charged for violations.</p>
+                <p>2. Pets are not allowed.</p>
+                <p>3. Damage to property will result in additional charges.</p>
+                <p>4. The resort reserves the right to refuse service to anyone.</p>
+                
+                <h3>COVID-19 Policies</h3>
+                <p>1. Guests must follow all local health guidelines.</p>
+                <p>2. Temperature checks may be required upon arrival.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Special Offers Toast -->
+    <div id="offerToast" class="offer-toast">
+        <div class="toast-content">
+            <button id="closeToast" class="close-toast">&times;</button>
+            <h3><i class="fas fa-gift"></i> Special Offers</h3>
+            <div class="offer-list" id="offerList">
+                <!-- Offers will be added dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="roomData.js"></script>
+    <script src="./roombookins.js"></script>
+</body>
+</html>

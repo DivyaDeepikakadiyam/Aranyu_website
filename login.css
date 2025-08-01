@@ -1,0 +1,266 @@
+:root {
+  --primary: #007994;
+  --primary-dark: #00627a;
+  --primary-light: #e6f4f8;
+  --accent: #f0f4f8;
+  --input-bg: rgba(255, 255, 255, 0.1);
+  --text-color: #ffffff;
+  --highlight: #ffffff;
+  --gray: rgba(255, 255, 255, 0.7);
+  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --border-color: rgba(255, 255, 255, 0.2);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --btn-hover: #f0f0f0;
+  --popup-bg: #fff;
+  --popup-text: #333;
+  --error: #ff6b6b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  height: 550px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.image-side {
+  flex: 1;
+  background-image: url('./images/log.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.form-box {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, var(--primary-dark), var(--primary));
+  color: var(--text-color);
+  position: relative;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 330px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--highlight);
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: var(--btn-hover);
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--highlight);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--gray);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: var(--text-color);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--highlight);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-group input:focus {
+  border-color: var(--highlight);
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.password-field .toggle-password {
+  position: absolute;
+  top: 38px;
+  right: 12px;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+  min-height: 18px;
+}
+
+.forgot-password {
+  display: block;
+  text-align: right;
+  color: var(--highlight);
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--highlight);
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+  background-color: var(--btn-hover);
+}
+
+.signup-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 20px;
+}
+
+.signup-text a {
+  color: var(--highlight);
+  text-decoration: none;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-box {
+  background: var(--popup-bg);
+  padding: 20px 30px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#popupMessage {
+  font-size: 15px;
+  margin-bottom: 15px;
+  color: var(--popup-text);
+}
+
+#closePopup {
+  padding: 8px 16px;
+  background: var(--primary);
+  color: var(--highlight);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#closePopup:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .image-side {
+    height: 200px;
+  }
+
+  .form-box {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .form-box {
+    padding: 25px 15px;
+  }
+
+  .form-group input {
+    padding: 10px;
+  }
+
+  .login-btn {
+    padding: 10px;
+  }
+}

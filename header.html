@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+    <link rel="stylesheet" href="./header.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="header-container">
+        <header>
+            <div class="header-wrapper">
+                <div class="logo-section">
+                    <img src="./images/logo.png" alt="Aranyu Logo" class="logo-img">
+                    <div class="logo-text">Aranyu</div>
+                </div>
+
+                <nav class="nav-section">
+                    <ul class="nav-links">
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="../about/about.html">About Us</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="auth-section">
+                    <a href="login.html" class="btn-login" id="login-btn">Login</a>
+                    
+                    <div class="user-dropdown" id="user-dropdown">
+                        <button class="user-btn">
+                            <span id="username-display">My Profile</span>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="./Aranyu_Dashboard/side_nav_bar.html">
+                                <i class="fas fa-user"></i> Dashboard
+                            </a>
+                            <a href="#" id="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Logout Confirmation Modal -->
+        <div class="logout-modal" id="logout-modal">
+            <div class="modal-content">
+                <h3>Confirm Logout</h3>
+                <p>Are you sure you want to log out?</p>
+                <div class="modal-buttons">
+                    <button id="confirmLogout">Logout</button>
+                    <button id="cancelLogout">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./header.js"></script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+:root {
+  /* Color Palette */
+  --primary: #007994;
+  --primary-dark: #006a80;
+  --primary-light: rgba(0, 121, 148, 0.1);
+  --primary-lightest: rgba(0, 121, 148, 0.05);
+  --white: #ffffff;
+  --dark: #34495e;
+  --text: #2c3e50;
+  --text-light: #666;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-light: #f0f0f0;
+  --gray-light: #f5f5f5;
+  --gray-medium: #e0e0e0;
+  
+  /* Design Tokens */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 24px rgba(0, 121, 148, 0.15);
+  --transition: all 0.3s ease;
+  --transition-fast: all 0.2s ease;
+  --header-height: 70px;
+}
+
+/* Reset and Base Styles */
+body {
+  padding-top: var(--header-height);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+}
+
+#header-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+
+header {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.header-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: absolute;
+  left: 2rem;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Main Navigation - Centered */
+.nav-section {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: var(--primary);
+}
+
+.nav-links li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  animation: underlineGrow 0.3s ease-out;
+}
+
+/* Auth Section - Right aligned */
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: absolute;
+  right: 2rem;
+}
+
+.btn-login {
+  background: var(--primary);
+  color: var(--white);
+  padding: 0.65rem 1.75rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-login:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 121, 148, 0.2);
+}
+
+/* User Dropdown */
+.user-dropdown {
+  position: relative;
+  display: none;
+}
+
+.user-btn {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--border-light);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.user-btn:hover {
+  background: rgba(0, 121, 148, 0.2);
+}
+
+.dropdown-content {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  background: var(--white);
+  min-width: 200px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 1001;
+  padding: 0.5rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-light);
+}
+
+.user-dropdown.active .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.dropdown-content a:hover {
+  background-color: var(--primary-lightest);
+  color: var(--primary);
+  padding-left: 1.75rem;
+}
+
+.dropdown-content a i {
+  margin-right: 0.75rem;
+  width: 16px;
+  text-align: center;
+  color: var(--primary);
+}
+
+/* Logout Modal */
+.logout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1002;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logout-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+  animation: modalFadeIn 0.3s forwards;
+}
+
+.logout-modal.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-content h3 {
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.modal-content p {
+  margin-bottom: 2rem;
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.modal-buttons button {
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.modal-buttons button#confirmLogout {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.modal-buttons button#confirmLogout:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.modal-buttons button#cancelLogout {
+  background: var(--gray-light);
+  color: var(--dark);
+  border: 1px solid var(--border-light);
+}
+
+.modal-buttons button#cancelLogout:hover {
+  background: var(--gray-medium);
+}
+
+/* Mobile Menu */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1002;
+  padding: 0.5rem;
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger .line {
+  width: 25px;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.hamburger.active .line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active .line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .line:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .header-wrapper {
+    padding: 0 1rem;
+  }
+  
+  .nav-section {
+    position: fixed;
+    top: var(--header-height);
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: calc(100vh - var(--header-height));
+    background: var(--white);
+    padding: 2rem;
+    transition: var(--transition);
+    transform: none;
+    z-index: 1001;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .nav-section.active {
+    left: 0;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .logo-section {
+    position: static;
+    transform: none;
+  }
+  
+  .auth-section {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 1.3rem;
+  }
+  
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .btn-login,
+  .user-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animations */
+@keyframes underlineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Preloader for header */
+#header-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--white);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#header-preloader .loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}/* Responsive Styles */
+@media (max-width: 992px) {
+  .header-wrapper {
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .nav-section {
+    position: fixed;
+    top: var(--header-height);
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: calc(100vh - var(--header-height));
+    background: var(--white);
+    padding: 2rem;
+    transition: var(--transition);
+    transform: none;
+    z-index: 1001;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .nav-section.active {
+    left: 0;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .hamburger {
+    display: flex;
+    order: 3; /* Moves hamburger to far right */
+    position: static;
+    transform: none;
+  }
+  
+  .logo-section {
+    position: static;
+    transform: none;
+    order: 1; /* Logo on left */
+  }
+  
+  .auth-section {
+    position: static;
+    transform: none;
+    order: 2; /* Auth section between logo and hamburger */
+    margin-left: auto; /* Pushes it to the right before hamburger */
+    margin-right: 1rem; /* Space between auth and hamburger */
+  }
+  
+  /* Adjust the user button styling for mobile */
+  .user-btn {
+    padding: 0.5rem;
+    min-width: auto;
+  }
+  
+  #username-display {
+    display: none; /* Hide text on mobile */
+  }
+  
+  .user-btn i {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 1.3rem;
+  }
+  
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .btn-login,
+  .user-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Show only icon for user button on small mobile */
+  @media (max-width: 480px) {
+    .user-btn {
+      padding: 0.5rem;
+    }
+    
+    .user-btn span {
+      display: none;
+    }
+    
+    .user-btn i {
+      margin: 0;
+    }
+  }
+}

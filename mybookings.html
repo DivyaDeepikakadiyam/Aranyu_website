@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="mybookings.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">My Bookings</h1>
+    
+    <!-- Stats Section -->
+    <div class="stats-container">
+      <!-- Total Bookings -->
+      <div class="stat-card" data-filter="all">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="total.svg" alt="Total Bookings">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">10</div>
+            <div class="stat-title">Total Bookings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmed Trips -->
+      <div class="stat-card" data-filter="confirmed">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="conform.svg" alt="Confirmed Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">6</div>
+            <div class="stat-title">Confirmed Trips</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Trips -->
+      <div class="stat-card" data-filter="upcoming">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="upcoming.svg" alt="Upcoming Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">7</div>
+            <div class="stat-title">Upcoming Trips</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancelled Trips -->
+      <div class="stat-card" data-filter="cancelled">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="cancel.svg" alt="Cancelled Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">4</div>
+            <div class="stat-title">Cancelled Trips</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings Table Container -->
+    <div class="bookings-table-container">
+      <div class="table-controls">
+        <input type="text" id="searchBookings" class="search-input" placeholder="Search your bookings..." />
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Trip ID</th>
+              <th>Package</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Details Modal -->
+  <div class="modal" id="bookingDetailsModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="bookingModalTitle">Booking Details</h2>
+      <div class="booking-details" id="bookingDetailsContent"></div>
+    </div>
+  </div>
+
+  <script src="mybookings.js"></script>
+</body>
+</html>

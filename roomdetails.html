@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maredumilli Eco Resort - AP Tourism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./roomdetails.css">
+</head>
+<body>
+    <!-- Header with Background Image -->
+    <header class="main-header">
+        <div class="header-overlay">
+            <div class="container">
+                <h1>Maredumilli Eco Resort</h1>
+                <p class="hotel-tagline">Experience Nature's Paradise in the Heart of Eastern Ghats</p>
+                <div class="rating-location">
+                    <span class="rating">★★★★☆ 4.7 (512 reviews)</span>
+                    <span class="location"><i class="fas fa-map-marker-alt"></i> Maredumilli, East Godavari, Andhra Pradesh</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-heading">Maredumilli Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="./images/forest1.jpg" alt="Resort View">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/forest2.jpg" alt="Luxury Room">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/forest3.jpg" alt="Restaurant">
+                </div>
+                <div class="gallery-item">
+                    <img src="./images/forest4.jpg" alt="Swimming Pool">
+                </div>
+            </div>
+        </section>
+
+     <!-- Video Section -->
+<section class="video-section">
+    <h2 class="section-heading">Resort Experience</h2>
+    <div class="video-container">
+        <video id="resortVideo" autoplay loop muted playsinline>
+            <source src="./images/hotel1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+            <button id="playPauseBtn" class="video-btn" aria-label="Play/Pause">
+                <i class="fas fa-pause"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<style>
+    .video-section {
+        position: relative;
+    }
+    
+    .video-container {
+        position: relative;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    
+    #resortVideo {
+        width: 100%;
+        display: block;
+        transition: filter 0.3s ease;
+    }
+    
+    .video-controls {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 10px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .video-container:hover .video-controls {
+        opacity: 1;
+    }
+    
+    .video-btn {
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        font-size: 24px;
+    }
+    
+    .video-btn:hover {
+        background: white;
+        transform: scale(1.1);
+    }
+    
+    .video-paused #resortVideo {
+        filter: blur(4px) brightness(0.9);
+    }
+    
+    .video-paused .video-controls {
+        opacity: 1 !important;
+    }
+</style>
+
+
+
+        <!-- Overview Section -->
+        <section class="overview-section">
+            <div class="overview-content">
+                <h2 class="section-heading">About The Resort</h2>
+                <p>Nestled in the lush green forests of Maredumilli, our eco-resort offers a perfect blend of luxury and nature. Spread across 20 acres of pristine forest land, we provide an immersive experience in one of Andhra Pradesh's most beautiful locations.</p>
+                <p>Our resort is designed to give you the comforts of modern amenities while keeping you connected with nature. The architecture blends traditional tribal designs with contemporary comforts, making it a unique experience.</p>
+                
+                <div class="amenities">
+                    <h3 class="section-subheading">Facilities & Amenities</h3>
+                    <div class="amenities-grid">
+                        <div class="amenity-item">
+                            <i class="fas fa-wifi"></i>
+                            <span>Free High-Speed WiFi</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-swimming-pool"></i>
+                            <span>Infinity Pool with Forest View</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-utensils"></i>
+                            <span>Multi-Cuisine Restaurant</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-spa"></i>
+                            <span>Ayurvedic Spa Center</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-hiking"></i>
+                            <span>Guided Nature Walks</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-parking"></i>
+                            <span>Free Parking</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-tree"></i>
+                            <span>Organic Garden</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-campground"></i>
+                            <span>Bonfire Area</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="special-dishes">
+                <h2 class="section-heading">Signature Dining Experiences</h2>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="./images/food1.jpg" alt="Bamboo Chicken">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Bamboo Chicken</h3>
+                        <p>Traditional tribal dish cooked inside bamboo stems with local spices and herbs</p>
+                        <span class="dish-price">₹450</span>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="./images/food2.jpg" alt="Forest Honey">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Wild Forest Honey</h3>
+                        <p>Locally sourced organic honey from tribal beekeepers</p>
+                        <span class="dish-price">₹300</span>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="./images/food3.jpg" alt="Tribal Thali">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Traditional Tribal Thali</h3>
+                        <p>Authentic local cuisine with 8 different dishes served on banana leaf</p>
+                        <span class="dish-price">₹350</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Do's and Don'ts Section -->
+        <section class="dos-donts-section">
+            <h2 class="section-heading">Resort Guidelines</h2>
+            <div class="dos-donts-container">
+                <div class="dos">
+                    <h3 class="section-subheading"><i class="fas fa-check-circle"></i> Do's</h3>
+                    <ul>
+                        <li>Respect the natural environment and wildlife</li>
+                        <li>Follow designated trails during nature walks</li>
+                        <li>Conserve water and electricity</li>
+                        <li>Dispose of waste in designated bins</li>
+                        <li>Maintain quiet hours after 10 PM</li>
+                    </ul>
+                </div>
+                <div class="donts">
+                    <h3 class="section-subheading"><i class="fas fa-times-circle"></i> Don'ts</h3>
+                    <ul>
+                        <li>Don't feed or disturb wildlife</li>
+                        <li>No plastic bottles in the forest area</li>
+                        <li>Avoid loud music in nature zones</li>
+                        <li>Don't pluck plants or flowers</li>
+                        <li>No smoking in forest areas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    <!-- Rooms Section -->
+    <section class="rooms-section">
+        <h2 class="section-heading">What we provide</h2>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="./images/stay1.jpg" alt="Deluxe Cottage">
+                </div>
+                <div class="room-content">
+                    <div class="room-badge-container">
+                        <span class="room-category">Deluxe</span>
+                    </div>
+                    <h3 class="room-title">Forest View Cottage</h3>
+                    <p class="room-desc">Enjoy scenic forest views from your private balcony with modern and tribal-inspired decor.</p>
+                    <div class="room-price">₹5,999 <span class="per-night">per night</span></div>
+                    <a href="roombooking.html?id=1" class="room-btn">Explore Rooms</a>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="./images/stay2.jpg" alt="Premium Villa">
+                </div>
+                <div class="room-content">
+                    <div class="room-badge-container">
+                        <span class="room-category">Premium</span>
+                    </div>
+                    <h3 class="room-title">Tree House Villa</h3>
+                    <p class="room-desc">Elevated luxury with panoramic forest views, private deck, and premium amenities.</p>
+                    <div class="room-price">₹8,499 <span class="per-night">per night</span></div>
+                    <a href="roombooking.html?id=2" class="room-btn">Explore Rooms</a>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="./images/stay3.jpg" alt="Luxury Suite">
+                </div>
+                <div class="room-content">
+                    <div class="room-badge-container">
+                        <span class="room-category">Luxury</span>
+                    </div>
+                    <h3 class="room-title">Riverside Suite</h3>
+                    <p class="room-desc">Spacious suite with river view, separate living area, and exclusive butler service.</p>
+                    <div class="room-price">₹12,999 <span class="per-night">per night</span></div>
+                    <a href="roombooking.html?id=3" class="room-btn">Explore Rooms</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- Location Section -->
+        <section class="location-section">
+            <h2 class="section-heading">Our Location</h2>
+            <div class="location-container">
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15212.192857089498!2d81.69879902693928!3d17.600445236554695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a373b673b8e73f3%3A0x1909145907cea2cf!2sMaredumilli%2C%20Andhra%20Pradesh%20533295!5e0!3m2!1sen!2sin!4v1754027277734!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <h3 class="section-subheading">How to Reach</h3>
+                    <div class="location-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Address:</strong> Forest Road, Maredumilli, East Godavari District, Andhra Pradesh - 533308</span>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-plane"></i>
+                        <span><strong>By Air:</strong> Nearest airport is Rajahmundry (120 km away)</span>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-train"></i>
+                        <span><strong>By Train:</strong> Rajahmundry Railway Station (110 km from resort)</span>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-car"></i>
+                        <span><strong>By Road:</strong> Well connected by road from Rajahmundry (3.5 hours drive)</span>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <span><strong>Contact:</strong> +91 9876543210 | reservations@maredumilliresort.com</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Maredumilli Eco Resort</h3>
+                    <p><i class="fas fa-envelope"></i> reservations@maredumilliresort.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Maredumilli Eco Resort. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const video = document.getElementById('resortVideo');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const videoContainer = document.querySelector('.video-container');
+        
+        // Initialize button state
+        updateButtonState();
+        
+        // Toggle play/pause on button click
+        playPauseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlayPause();
+        });
+        
+        // Also allow clicking anywhere on video to play/pause
+        videoContainer.addEventListener('click', function() {
+            togglePlayPause();
+        });
+        
+        // Update button when video state changes
+        video.addEventListener('play', updateButtonState);
+        video.addEventListener('pause', updateButtonState);
+        
+        function togglePlayPause() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+            updateButtonState();
+        }
+        
+        function updateButtonState() {
+            if (video.paused) {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                videoContainer.classList.add('video-paused');
+            } else {
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                videoContainer.classList.remove('video-paused');
+            }
+        }
+        
+        // Show controls when hovering
+        videoContainer.addEventListener('mouseenter', function() {
+            if (!video.paused) {
+                document.querySelector('.video-controls').style.opacity = '1';
+            }
+        });
+        
+        videoContainer.addEventListener('mouseleave', function() {
+            if (!video.paused) {
+                document.querySelector('.video-controls').style.opacity = '0';
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels - Andhra Pradesh</title>
+  <link rel="stylesheet" href="./hotal1.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="fade-in-up">Discover Andhra Pradesh Hotels</h1>
+      <h2 class="fade-in-up delay-1">Premium Accommodations at Best Prices</h2>
+      <p class="fade-in-up delay-2"><em>Book your perfect stay with exclusive offers</em></p>
+    </div>
+  </header>
+
+  <section class="news-section">
+    <h2 class="section-title">Featured Hotels</h2>
+    <p class="section-subtitle">
+      Explore the finest accommodations across Andhra Pradesh for your next trip
+    </p>
+
+
+    <div class="news-grid" id="hotels-container">
+      <!-- Hotel 1 -->
+      <div class="news-card">
+        <img src="./images/stay1.jpg" alt="Araku Hill Resort" />
+        <div class="news-info">
+          <small>Araku Valley</small>
+          <div class="card-title-row">
+            <h3>Araku Hill Resort</h3>
+            <button class="save-btn" title="Save Hotel"><i class="far fa-bookmark"></i></button>
+          </div>
+          <p>Luxury resort nestled in the hills of Araku Valley with premium amenities and scenic views.</p>
+          <div class="listing-meta">
+            <span class="listing-price">₹4,500/night</span>
+            <span class="listing-rating">4.6/5</span>
+          </div>
+          <a href="roomdetails.html" class="read-more">View Details</a>
+        </div>
+      </div>
+
+      <!-- Hotel 2 -->
+      <div class="news-card">
+        <img src="./images/stay2.jpg" alt="Kakinada Beachfront Hotel" />
+        <div class="news-info">
+          <small>Vizag</small>
+          <div class="card-title-row">
+            <h3>Beachfront Hotel</h3>
+            <button class="save-btn" title="Save Hotel"><i class="far fa-bookmark"></i></button>
+          </div>
+          <p>Beachside property offering direct access to the shoreline and modern comforts.</p>
+          <div class="listing-meta">
+            <span class="listing-price">₹3,800/night</span>
+            <span class="listing-rating">4.3/5</span>
+          </div>
+          <a href="roomdetails.html" class="read-more">View Details</a>
+        </div>
+      </div>
+
+      <!-- Hotel 3 -->
+      <div class="news-card">
+        <img src="./images/room4.jpg" alt="Maredumilli Eco Lodge" />
+        <div class="news-info">
+          <small>Araku</small>
+          <div class="card-title-row">
+            <h3>Nature Eco Lodge</h3>
+            <button class="save-btn" title="Save Hotel"><i class="far fa-bookmark"></i></button>
+          </div>
+          <p>Sustainable lodging in the heart of the forest with eco-friendly amenities.</p>
+          <div class="listing-meta">
+            <span class="listing-price">₹2,500/night</span>
+            <span class="listing-rating">4.7/5</span>
+          </div>
+          <a href="roomdetails.html" class="read-more">View Details</a>
+        </div>
+      </div>
+
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-branding">
+        <div class="footer-logo">ARANYU</div>
+        <div class="footer-divider"></div>
+        <div class="footer-tagline">Find your perfect stay with Aranyu</div>
+      </div>
+      <div class="footer-social-icons">
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">Careers at Aranyu</a></li>
+          <li><a href="#">Site Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#">Hotel Packages</a></li>
+          <li><a href="#">Resort Bookings</a></li>
+          <li><a href="#">Local Guides</a></li>
+          <li><a href="#">Holiday Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Travel Tips</a></li>
+          <li><a href="#">Customer Stories</a></li>
+          <li><a href="#">Top Hotels</a></li>
+          <li><a href="#">Booking FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="help.html">Help Center</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Aranyu. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="tripserver.js"></script>
+</body>
+</html>

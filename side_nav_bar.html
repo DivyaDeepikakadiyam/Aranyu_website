@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aranyu Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="side_nav_bar.css">
+    <!-- In your main index.html -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <a href="../home.html" class="logo">
+                    <img src="./images/logo2.png" alt="Aranyu Logo" class="logo-img" />
+                    <span>ARANYU</span>
+                </a>
+            </div>
+
+
+            <div class="header-right">
+                <div class="desktop-weather weather-info">
+                    <i class="fas fa-cloud-sun weather-icon"></i>
+                    <div>
+                        <div class="weather-temp">24°C</div>
+                        <div class="weather-location">Amalapuram</div>
+                    </div>
+                </div>
+               <div class="notification-icon" id="notification-icon">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-name" id="user-name">
+                Welcome, <span class="username">Deepika kadiyam</span>
+            </div>
+            <div class="profile-dropdown-container">
+                <div class="profile-icon" id="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <div class="mobile-username">
+                        Welcome, <br><span class="username">Deepika kadiyam</span>
+                    </div>
+                    <button class="dropdown-btn" onclick="goToHome()">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                    <button class="dropdown-btn" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    
+                </div>
+            </div>
+                <!-- Add this new toggle button at the end -->
+                 <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-weather">
+                <div class="weather-info">
+                    <i class="fas fa-cloud-sun weather-icon"></i>
+                    <div>
+                        <div class="weather-temp">24°C</div>
+                        <div class="weather-location">Amalapuram</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-page="myprofile.html">
+                    <span class="menu-icon"><i class="fas fa-user"></i></span>
+                    <span class="menu-text">My Profile</span>
+                </a>
+                <a href="#" class="menu-item" data-page="wallet.html">
+                    <span class="menu-icon"><i class="fas fa-wallet"></i></span>
+                    <span class="menu-text">Wallet</span>
+                </a>
+                 <a href="#" class="menu-item" data-page="mybookings.html">
+                    <span class="menu-icon"><i class="fas fa-book"></i></span>
+                    <span class="menu-text">My Bookings</span>
+                </a>
+                <a href="#" class="menu-item" data-page="offers.html">
+                    <span class="menu-icon"><i class="fas fa-gift"></i></span>
+                    <span class="menu-text">Special Offers</span>
+                </a>
+                <a href="#" class="menu-item" data-page="history.html">
+                    <span class="menu-icon"><i class="fas fa-clock"></i></span>
+                    <span class="menu-text">Travel History</span>
+                </a>
+                <a href="#" class="menu-item" data-page="wishlist.html">
+                    <span class="menu-icon"><i class="fas fa-heart"></i></span>
+                    <span class="menu-text">Wishlist</span>
+                </a>
+                <a href="#" class="menu-item" data-page="settings.html">
+                    <span class="menu-icon"><i class="fas fa-cog"></i></span>
+                    <span class="menu-text">Settings</span>
+                </a>
+                <a href="#" class="menu-item" data-page="support.html">
+                    <span class="menu-icon"><i class="fas fa-headset"></i></span>
+                    <span class="menu-text">Support</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Content will be loaded here dynamically -->
+            <div id="content-container"></div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-page="myprofile.html">
+                <span class="nav-icon"><i class="fas fa-user"></i></span>
+                <span class="nav-text">Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-page="wallet.html">
+                <span class="nav-icon"><i class="fas fa-wallet"></i></span>
+                <span class="nav-text">Wallet</span>
+            </a>
+            <a href="#" class="nav-item" data-page="wishlist.html">
+                <span class="nav-icon"><i class="fas fa-heart"></i></span>
+                <span class="nav-text">Wishlist</span>
+            </a>
+            <a href="#" class="nav-item" data-page="history.html">
+                <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                <span class="nav-text">History</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="side_nav_bar.js"></script>
+</body>
+</html>

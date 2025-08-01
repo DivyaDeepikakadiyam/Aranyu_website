@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aranyu - Andhra Pradesh Travel Solutions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <!-- Header will be inserted here -->
+  <div id="header"></div>
+
+  <section class="services">
+    <div class="services-content">
+      <div class="section-header">
+        <h2 class="section-title">One Click - Full Journey Support</h2>
+        <p class="section-description">Experience seamless travel planning with our comprehensive services</p>
+      </div>
+      
+      <!-- Service Icons -->
+      <div class="service-icons-scroll-container">
+        <div class="service-icons">
+          <a href="#" class="service-icon active" data-service="packages">
+            <div class="icon-circle"><i class="fas fa-suitcase"></i></div>
+            <span>Packages</span>
+          </a>
+          <a href="#" class="service-icon" data-service="hotels">
+            <div class="icon-circle"><i class="fas fa-hotel"></i></div>
+            <span>Hotels</span>
+          </a>
+          <a href="#" class="service-icon" data-service="transport">
+            <div class="icon-circle"><i class="fas fa-bus-alt"></i></div>
+            <span>Transport</span>
+          </a>
+          <a href="#" class="service-icon" data-service="devotional">
+            <div class="icon-circle"><i class="fas fa-synagogue"></i></div>
+            <span>Devotional</span>
+          </a>
+          <a href="#" class="service-icon" data-service="camping">
+            <div class="icon-circle"><i class="fas fa-campground"></i></div>
+            <span>Camping</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Search Container -->
+      <div class="search-container">
+        <!-- Packages Search -->
+        <div class="search-bar active" data-service="packages">
+          <div class="search-form">
+            <div class="form-group select-wrapper">
+              <select id="package-select" size="1">
+                <option value="">Select a package</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="from-date">From Date</label>
+                <input type="date" id="from-date">
+              </div>
+              <div class="form-group">
+                <label for="to-date">To Date</label>
+                <input type="date" id="to-date">
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="stay-needed">
+              <label for="stay-needed">Include stay</label>
+            </div>
+            <button class="search-btn" data-service="packages">Search Packages</button>
+          </div>
+        </div>
+        
+        <!-- Hotels Search -->
+        <div class="search-bar" data-service="hotels">
+          <div class="search-form">
+            <div class="form-group select-wrapper">
+              <select id="hotel-select" size="1">
+                <option value="">Select a hotel</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="check-in">Check-in</label>
+                <input type="date" id="check-in">
+              </div>
+              <div class="form-group">
+                <label for="check-out">Check-out</label>
+                <input type="date" id="check-out">
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="food-included">
+              <label for="food-included">Include food</label>
+            </div>
+            <button class="search-btn" data-service="hotels">Search Hotels</button>
+          </div>
+        </div>
+        
+        <!-- Transport Search -->
+        <div class="search-bar" data-service="transport">
+          <div class="search-form">
+            <div class="form-group select-wrapper">
+              <select id="transport" size="1">
+                <option value="">Select transport type</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup-time">Pickup Time</label>
+                <input type="time" id="pickup-time">
+              </div>
+              <div class="form-group">
+                <label for="drop-time">Drop Time</label>
+                <input type="time" id="drop-time">
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="overnight">
+              <label for="overnight">Overnight service needed</label>
+            </div>
+            <button class="search-btn" data-service="transport">Search Transport</button>
+          </div>
+        </div>
+        
+        <!-- Devotional Search -->
+        <div class="search-bar" data-service="devotional">
+          <div class="search-form">
+            <div class="form-group select-wrapper">
+              <select id="devotional-select" size="1">
+                <option value="">Select devotional place</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="devotional-from">From Date</label>
+                <input type="date" id="devotional-from">
+              </div>
+              <div class="form-group">
+                <label for="devotional-to">To Date</label>
+                <input type="date" id="devotional-to">
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="devotional-stay">
+              <label for="devotional-stay">Include stay</label>
+            </div>
+            <button class="search-btn" data-service="devotional">Search Devotional</button>
+          </div>
+        </div>
+        
+        <!-- Camping Search -->
+        <div class="search-bar" data-service="camping">
+          <div class="search-form">
+            <div class="form-group select-wrapper">
+              <select id="camping-type" size="1">
+                <option value="">Select camping type</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tents">Number of Tents</label>
+                <input type="number" id="tents" min="1" value="1">
+              </div>
+              <div class="form-group select-wrapper">
+                <label for="food-option-select">Include Food</label>
+                <select id="food-option-select">
+                  <option value="">Select option</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="fire-camp">
+              <label for="fire-camp">Include fire camp</label>
+            </div>
+            <button class="search-btn" data-service="camping">Search Camping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="gallery-section" id="gallery">
+  <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Discover Our Gallary</h2>
+        <p class="section-description">
+          Discover the authentic beauty of Andhra Pradesh with our expertly crafted experiences
+        </p>
+      </div>
+    <div class="gallery-grid">
+      <!-- Gallery Item 1 -->
+      <div class="gallery-item">
+        <img src="./images/pic1.jpg" alt="Mountain Nature View">
+        <div class="image-caption">Natural view</div>
+      </div>
+
+      <!-- Gallery Item 2 -->
+      <div class="gallery-item">
+        <img src="images/pic2.jpg" alt="Local Village Market">
+        <div class="image-caption">Village Market Life</div>
+      </div>
+
+      <!-- Gallery Item 3 -->
+      <div class="gallery-item">
+        <img src="images/pic3.jpg" alt="Sky Adventure Experience">
+        <div class="image-caption">Sky Adventures</div>
+      </div>
+
+      <!-- Gallery Item 4 -->
+      <div class="gallery-item">
+        <img src="images/pic4.jpg" alt="Fisherman at Work">
+        <div class="image-caption">The Fisherman's Tale</div>
+      </div>
+
+      <!-- Gallery Item 5 -->
+      <div class="gallery-item">
+        <img src="images/pic5.jpg" alt="Natural Waterfall or Stream">
+        <div class="image-caption">Refreshing from Nature</div>
+      </div>
+
+      <!-- Gallery Item 6 -->
+      <div class="gallery-item">
+        <img src="images/pic6.jpg" alt="Village Walking Path">
+        <div class="image-caption">Rustic Village Path</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Section - Minimal Style -->
+<section class="blog-section">
+  <div class="container">
+    <div class="section-header">
+       <h2 class="section-title">Latest News & Articles from the Blog</h2>
+      <p class="section-description">Stay updated with travel tips, local insights, and destination guides.</p>
+    </div>
+
+    <div class="blog-articles">
+      <article class="blog-article">
+        <img src="./images/araku.jpg" alt="Araku Valley Trek" class="blog-image">
+        <div class="blog-content">
+          <h3 class="blog-title">Araku Valley: Nature's Untouched Beauty</h3>
+          <p class="blog-excerpt">Explore the lush green landscapes, waterfalls, and cultural richness of Araku Valley in this travel guide.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+   <article class="blog-article">
+  <img src="./images/puri2.jpg" alt="Puri Beach" class="blog-image">
+  <div class="blog-content">
+    <h3 class="blog-title">Puri: Spiritual Bliss by the Sea</h3>
+    <p class="blog-excerpt">
+      Discover the charm of Puri, home to the sacred Jagannath Temple and golden beaches. A perfect blend of devotion, culture, and coastal beauty.
+    </p>
+    <a href="#" class="read-more">Read More →</a>
+  </div>
+</article>
+
+
+      <article class="blog-article">
+        <img src="./images/pick.jpg" alt="Andhra Cuisine" class="blog-image">
+        <div class="blog-content">
+          <h3 class="blog-title">Taste Andhra: A Culinary Adventure</h3>
+          <p class="blog-excerpt">From spicy pickles to sweet treats, take a journey through Andhra's flavorful dishes and local kitchens.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="advantages-section">
+  <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Advantages</h2>
+        <p class="section-description">
+          Discover the authentic beauty of Andhra Pradesh with our expertly crafted experiences
+        </p>
+      </div>
+
+    <div class="advantage-cards">
+      <!-- Card 1 -->
+      <div class="advantage-card">
+        <div class="card-icon">
+          <img src="./local.svg" alt="Local Expertise">
+        </div>
+        <h3>Local Expertise</h3>
+        <p>Our team consists of Andhra Pradesh natives who know every hidden gem and cultural secret</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="advantage-card">
+        <div class="card-icon">
+          <img src="./flex.svg" alt="Flexible Options">
+        </div>
+        <h3>Flexible Options</h3>
+        <p>From 1-day temple tours to 7-day comprehensive packages, we cater to all travel needs</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="advantage-card">
+        <div class="card-icon">
+          <img src="./transport.svg" alt="Seamless Transport">
+        </div>
+        <h3>Seamless Transport</h3>
+        <p>Choose from bikes (₹400/day), cabs (₹2,500/day) or our comfortable tour buses</p>
+      </div>
+
+     
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="testimonials-container">
+      <div class="section-header">
+        <h2 class="section-title">What Our Travelers Say</h2>
+        <p class="section-description">Hear from our satisfied customers about their experiences</p>
+      </div>
+    <div class="testimonials-marquee">
+      <div class="testimonials-track" id="testimonial-track">
+        <!-- Testimonial Card 1 -->
+        <div class="testimonial-card">
+          <p>"The Araku Valley trip was unforgettable! Smooth transport and excellent service."</p>
+          <h4>- Suresh Reddy</h4>
+        </div>
+        <!-- Testimonial Card 2 -->
+        <div class="testimonial-card">
+          <p>"Great flexibility in tour packages. Booked last-minute and everything was perfect!"</p>
+          <h4>- Divya Patel</h4>
+        </div>
+        <!-- Testimonial Card 3 -->
+        <div class="testimonial-card">
+          <p>"Clean accommodations, amazing guides and well-planned itineraries. Loved Borra Caves."</p>
+          <h4>- Anand Kumar</h4>
+        </div>
+        <!-- Testimonial Card 4 -->
+        <div class="testimonial-card">
+          <p>"We enjoyed the temple tour in East Godavari. Excellent arrangements and care."</p>
+          <h4>- Kalyani V</h4>
+        </div>
+        <!-- Repeat for smooth loop -->
+        <div class="testimonial-card">
+          <p>"The Araku Valley trip was unforgettable! Smooth transport and excellent service."</p>
+          <h4>- Suresh Reddy</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>"Great flexibility in tour packages. Booked last-minute and everything was perfect!"</p>
+          <h4>- Divya Patel</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+   <!-- Footer Section -->
+<footer class="aranyu-footer">
+  <div class="footer-container">
+    <!-- Left Side - Links -->
+    <div class="footer-links">
+      <div class="links-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="links-column">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#">Travel Packages</a></li>
+          <li><a href="#">Custom Tours</a></li>
+          <li><a href="#">Adventure Trips</a></li>
+          <li><a href="#">Cultural Experiences</a></li>
+        </ul>
+      </div>
+      <div class="links-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Right Side - Branding -->
+    <div class="footer-branding">
+      <div class="brand-name">ARANYU</div>
+      <div class="tagline">Land a better trip with Aranyu</div>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bottom Copyright -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 Aranyu Technologies. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script type="module" src="data.js"></script>
+  <script type="module" src="home.js"></script>
+  <script type="module" src="details.js"></script>
+  <script src="fetchheader.js"></script>
+</body>
+</html>

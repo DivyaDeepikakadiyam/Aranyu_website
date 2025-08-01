@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andhra Pradesh Travel Packages</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="readmore1.css">
+</head>
+<body>
+  <div class="container">
+    <div class="main-content">
+      <div class="tour-details">
+        <div class="tour-image">
+          <img src="./images/trip.jpg" alt="Adventure Trip">
+        </div>
+        
+        <h1 class="tour-title">Adventure Trip</h1>
+        <p class="location"><i class="fas fa-map-marker-alt"></i> Scenic Locations, Andhra Pradesh</p>
+        <p class="description">Enjoy a thrilling escape full of nature, culture, and local cuisine. Perfect for families, groups, and solo adventurers. Our carefully curated itinerary covers major attractions, maximizing your experience.</p>
+
+        <div class="features-section">
+          <h3 class="section-title">Facilities Provided</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <i class="fas fa-wifi"></i>
+              <span>Free Wi-Fi</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-utensils"></i>
+              <span>Vegetarian Meals</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-bus-alt"></i>
+              <span>AC Transport</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-camera"></i>
+              <span>Photography Guide</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-language"></i>
+              <span>Multilingual Guide</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-first-aid"></i>
+              <span>First Aid Kit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-info">
+          <h3 class="section-title">Trip Information</h3>
+          <ul class="info-list">
+            <li><i class="fas fa-clock"></i> Duration: Selectable (1-4 Days)</li>
+            <li><i class="fas fa-users"></i> Group Size: 4-12 People</li>
+            <li><i class="fas fa-ban"></i> Smoking & Pets Not Allowed</li>
+            <li><i class="fas fa-child"></i> Kids Allowed (with adult supervision)</li>
+            <li><i class="fas fa-star"></i> Rating: 4.5 (128 reviews)</li>
+          </ul>
+        </div>
+
+        <!-- Trip Details Sections -->
+        <div id="tripDetailsContainer">
+          <!-- Content will be loaded dynamically from JavaScript -->
+        </div>
+      </div>
+
+      <div class="booking-panel">
+        <h2>Book Your Trip</h2>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="tripDate">Select Date</label>
+            <input type="date" id="tripDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="packageDuration">Number of Days</label>
+            <select id="packageDuration" required>
+              <option value="1">1 Day</option>
+              <option value="2">2 Days</option>
+              <option value="3">3 Days</option>
+              <option value="4">4 Days</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="adults">Adults (12+ years)</label>
+            <input type="number" id="adults" min="1" value="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="children">Children (5-12 years)</label>
+            <input type="number" id="children" min="0" value="0">
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+            <span class="error-message" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <span class="error-message" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <span class="error-message" id="phoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div class="payment-methods">
+              <div class="payment-option">
+                <input type="radio" id="creditCard" name="paymentMethod" value="creditCard" checked>
+                <label for="creditCard">
+                  <i class="fas fa-credit-card"></i>
+                  Credit Card
+                </label>
+              </div>
+              <div class="payment-option">
+                <input type="radio" id="debitCard" name="paymentMethod" value="debitCard">
+                <label for="debitCard">
+                  <i class="fas fa-credit-card"></i>
+                  Debit Card
+                </label>
+              </div>
+              <div class="payment-option">
+                <input type="radio" id="upi" name="paymentMethod" value="upi">
+                <label for="upi">
+                  <i class="fas fa-mobile-alt"></i>
+                  UPI
+                </label>
+              </div>
+              <div class="payment-option">
+                <input type="radio" id="netBanking" name="paymentMethod" value="netBanking">
+                <label for="netBanking">
+                  <i class="fas fa-university"></i>
+                  Net Banking
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="cardFields" class="payment-fields">
+            <div class="form-group">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+              <span class="error-message" id="cardNumberError"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiryDate">Expiry Date</label>
+                <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                <span class="error-message" id="expiryDateError"></span>
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" maxlength="4">
+                <span class="error-message" id="cvvError"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cardName">Name on Card</label>
+              <input type="text" id="cardName" placeholder="John Doe">
+              <span class="error-message" id="cardNameError"></span>
+            </div>
+          </div>
+
+          <div id="upiFields" class="payment-fields" style="display:none;">
+            <div class="form-group">
+              <label for="upiId">UPI ID</label>
+              <input type="text" id="upiId" placeholder="yourname@upi">
+              <span class="error-message" id="upiIdError"></span>
+            </div>
+          </div>
+
+          <div id="netBankingFields" class="payment-fields" style="display:none;">
+            <div class="form-group">
+              <label for="bankName">Select Bank</label>
+              <select id="bankName">
+                <option value="">Select your bank</option>
+                <option value="sbi">State Bank of India</option>
+                <option value="hdfc">HDFC Bank</option>
+                <option value="icici">ICICI Bank</option>
+                <option value="axis">Axis Bank</option>
+                <option value="other">Other Bank</option>
+              </select>
+              <span class="error-message" id="bankNameError"></span>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="termsAgreement" required>
+            <label for="termsAgreement">I agree to the <a href="#" id="termsLink" class="terms-link">Terms & Conditions</a></label>
+          </div>
+
+          <div class="price-summary">
+            <h3>Price Summary</h3>
+            <div class="price-row">
+              <span>Adults (x1)</span>
+              <span id="adultPrice">₹2,500</span>
+            </div>
+            <div class="price-row">
+              <span>Children (x0)</span>
+              <span id="childPrice">₹0</span>
+            </div>
+            <div class="price-row">
+              <span>Taxes & Fees</span>
+              <span id="taxes">₹300</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span id="totalAmount">₹2,800</span>
+            </div>
+          </div>
+
+          <button type="submit" class="book-now-btn">
+            <span>Confirm Booking</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms Modal -->
+  <div id="termsModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2>Terms and Conditions</h2>
+      <div class="terms-content">
+        <h3>Booking Policy</h3>
+        <p>1. All bookings are subject to availability at the time of reservation.</p>
+        <p>2. Full payment is required to confirm your booking.</p>
+        <p>3. Prices are subject to change without notice until booking is confirmed.</p>
+        
+        <h3>Cancellation Policy</h3>
+        <p>1. Cancellations made 7+ days prior to departure receive 100% refund.</p>
+        <p>2. Cancellations 3-6 days prior incur 30% cancellation fee.</p>
+        <p>3. Cancellations within 48 hours incur 100% cancellation fee.</p>
+        
+        <h3>General Terms</h3>
+        <p>1. We reserve the right to modify itineraries due to weather, safety, or other operational requirements.</p>
+        <p>2. Participants must follow all safety instructions provided by guides.</p>
+        <p>3. Travel insurance is recommended for all participants.</p>
+        <p>4. The company is not responsible for lost or stolen personal items.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content success-modal">
+      <button class="close-modal">&times;</button>
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Booking Successful!</h2>
+      <p>Your booking has been confirmed. A confirmation email has been sent to your registered email address.</p>
+      <button id="closeSuccessModal" class="success-btn">OK</button>
+    </div>
+  </div>
+
+  <div id="offersToast" class="toast offers-toast">
+    <div class="toast-content">
+      <h4>Available Offers</h4>
+      <div id="offerList"></div>
+      <button id="viewAllOffers" class="view-all-btn">View All Offers</button>
+    </div>
+    <button class="close-toast">&times;</button>
+  </div>
+
+  <script src="readmore1.js"></script>
+</body>
+</html>

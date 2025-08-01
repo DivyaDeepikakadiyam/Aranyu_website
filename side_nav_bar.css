@@ -1,0 +1,623 @@
+:root {
+    --primary-color: #007994;
+    --primary-dark: #006880;
+    --primary-light: #e6f4f8;
+    --text-color: #2d3748;
+    --text-light: #718096;
+    --bg-color: #ffffff;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --hover-color: #f7fafc;
+    --active-item: rgba(0, 121, 148, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+    --primary-color: #0099bb;
+    --primary-dark: #007994;
+    --primary-light: #003344;
+    --text-color: #f8fafc;
+    --text-light: #cbd5e1;
+    --bg-color: #1a202c;
+    --sidebar-bg: #2d3748;
+    --card-bg: #2d3748;
+    --border-color: #4a5568;
+    --hover-color: #2d3748;
+    --active-item: rgba(0, 153, 187, 0.2);
+    --header-bg: rgba(26, 32, 44, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Header Styles */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 70px;
+    background-color: var(--header-bg);
+    color: var(--text-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+/* Mobile menu toggle styles */
+.mobile-menu-toggle {
+    display: none; /* Hidden by default */
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    margin-left: 5px;
+}
+
+/* Show mobile toggle only on mobile */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    /* Hide desktop toggle on mobile */
+    .header-left .menu-toggle {
+        display: none;
+    }
+    
+    /* Adjust header spacing */
+    .header-right {
+        gap: 10px;
+    }
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700; /* Bold text */
+    color: var(--primary-dark);
+    text-decoration: none;
+    margin: 0;
+}
+
+.logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    /* border-radius: 50%; 
+    border: 1px solid #007994;  */
+    padding: 2px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Notification Styles */
+.notification-icon {
+    position: relative;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.notification-icon:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.notification-icon i {
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    background-color: #e74c3c;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid var(--header-bg);
+}
+
+/* Enhanced Profile Dropdown Styles */
+.profile-dropdown-container {
+    position: relative;
+    margin-left: 10px; /* Added spacing from other elements */
+}
+
+.profile-icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+.profile-icon:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* Pulse animation for attention */
+.profile-icon.has-notification::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    border: 2px solid var(--header-bg);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(0.95); opacity: 1; }
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 5px); /* Small gap from profile icon */
+    right: 0;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    width: 220px;
+    padding: 8px 0;
+    z-index: 1001;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.dropdown-menu.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 15px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.dropdown-btn {
+    width: 100%;
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.dropdown-btn:hover {
+    background-color: var(--hover-color);
+    padding-left: 22px; /* Subtle slide effect */
+}
+
+.dropdown-btn:active {
+    transform: scale(0.98);
+}
+
+.dropdown-btn i {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--primary-color);
+    transition: transform 0.2s;
+}
+
+.dropdown-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* Separator between dropdown items */
+.dropdown-btn:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background-color: var(--border-color);
+    opacity: 0.5;
+}
+
+/* Special styling for logout button */
+.dropdown-btn:last-child {
+    color: #e74c3c;
+}
+
+.dropdown-btn:last-child i {
+    color: #e74c3c;
+}
+
+.dropdown-btn:last-child:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .header-right {
+        gap: 15px;
+    }
+    
+    .notification-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .profile-icon {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 15px;
+    }
+    
+    .notification-badge {
+        font-size: 0.6rem;
+        min-width: 16px;
+        height: 16px;
+        top: 2px;
+        right: 2px;
+    }
+    
+    .dropdown-menu {
+        width: 180px;
+    }
+}
+
+/* Weather Info Styles */
+.weather-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.desktop-weather {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    margin-right: 10px;
+}
+
+.desktop-weather:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-weather {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: none; /* Hidden by default */
+}
+
+.sidebar-weather .weather-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+}
+
+.weather-icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.weather-temp {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.weather-location {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .desktop-weather {
+        display: none; 
+    }
+    
+    .sidebar-weather {
+        display: block; 
+    }
+    
+    .sidebar {
+        padding-top: 70px;
+    }
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 900;
+    padding-top: 70px;
+    border-right: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    margin-top: 30px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 0;
+    gap: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.2s;
+    position: relative;
+}
+
+
+.menu-item:hover {
+    background-color: var(--hover-color);
+}
+
+.menu-item.active {
+    background-color: var(--active-item);
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--primary-color);
+}
+
+.menu-icon {
+    font-size: 1.1rem;
+    margin-right: 16px;
+    width: 24px;
+    text-align: center;
+}
+
+.menu-text {
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    padding: 80px 24px 24px;
+    min-height: 100vh;
+    margin-left: 280px;
+    transition: all 0.3s ease;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-header {
+    margin-bottom: 24px;
+}
+
+.content-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}
+
+.content-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+/* Bottom Navigation (Mobile) */
+.bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-color);
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    flex: 1;
+    transition: all 0.2s;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-icon {
+    font-size: 1.3rem;
+    margin-bottom: 3px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: block;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 15px;
+    }
+    
+    .bottom-nav {
+        display: flex;
+        justify-content: space-around;
+    }
+    
+    .sidebar {
+        width: 260px;
+    }
+    
+    .profile-name {
+        display: none;
+    }
+}
+
+/* User name styles */
+.user-name {
+    font-weight: 500;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+.user-name .username {
+    font-weight: 600;
+    margin-left: 5px;
+    color: var(--primary-color);
+}
+
+.mobile-username {
+    display: none;
+    padding: 10px 15px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .user-name {
+        display: none;
+    }
+    
+    .mobile-username {
+        display: block;
+    }
+    
+}
+

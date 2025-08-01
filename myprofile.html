@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="myprofile.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="profile-card">
+      <div class="profile-image">
+        <div class="image-container">
+          <img src="./images/girl.jpg" alt="Profile Image" id="profile-img" />
+          <div class="image-overlay" id="image-overlay">
+            <label for="image-upload" class="edit-image-btn">
+              <i class="fas fa-camera"></i>
+            </label>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+          </div>
+        </div>
+        <div class="member-since">Member Since May 2025</div>
+        <button class="edit-btn" id="edit-profile-btn">
+          <i class="fas fa-edit"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-details">
+        <div class="profile-nav">
+          <div class="scroll-indicator">
+            <i class="fas fa-chevron-right"></i>
+          </div>
+          <button class="nav-btn active" data-section="about">About Me</button>
+          <button class="nav-btn" data-section="contact">Contact</button>
+          <button class="nav-btn" data-section="personal">Personal Details</button>
+          <button class="nav-btn" data-section="additional">Additional Details</button>
+          <button class="edit-btn" id="save-changes-btn" style="display: none;">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <button class="edit-btn cancel-btn" id="cancel-changes-btn" style="display: none;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+        </div>
+
+        <div class="profile-content">
+          <!-- About Section -->
+          <div class="content-section active" id="about">
+            <div class="detail-item">
+              <span class="detail-label">Name:</span>
+              <span class="detail-value" data-field="name">Kadiyam Divya Deepika</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Role:</span>
+              <span class="detail-value" data-field="role">Vendor</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Place:</span>
+              <span class="detail-value" data-field="place">Hyderabad</span>
+            </div>
+            <div class="detail-item non-editable">
+              <span class="detail-label">User ID:</span>
+              <span class="detail-value">ARANYU-0245</span>
+            </div>
+          </div>
+
+          <!-- Contact Section -->
+          <div class="content-section" id="contact">
+            <div class="detail-item non-editable">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value">divyadeepikak.kadiyam@gmail.com</span>
+            </div>
+            <div class="detail-item non-editable">
+              <span class="detail-label">Phone:</span>
+              <span class="detail-value">7729873188</span>
+            </div>
+          </div>
+
+          <!-- Personal Section -->
+          <div class="content-section" id="personal">
+            <div class="detail-item">
+              <span class="detail-label">Address:</span>
+              <span class="detail-value" data-field="address">123 Main Street, Hyderabad</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Date of Birth:</span>
+              <span class="detail-value" data-field="dob">1998-04-12</span>
+            </div>
+            <div class="detail-item non-editable">
+              <span class="detail-label">Alternate Mobile:</span>
+              <span class="detail-value">9876543210</span>
+            </div>
+          </div>
+
+          <!-- Additional Details Section -->
+          <div class="content-section" id="additional">
+            <div class="detail-item non-editable">
+              <span class="detail-label">Created Date:</span>
+              <span class="detail-value">2025-05-01</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Special Assistance Note:</span>
+              <span class="detail-value" data-field="special-note">Prefers vegetarian meals during travel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-container">
+      <!-- Total Bookings -->
+      <div class="stat-card" data-filter="all">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="total.svg" alt="Total Bookings">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">10</div>
+            <div class="stat-title">Total Bookings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmed Trips -->
+      <div class="stat-card" data-filter="confirmed">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="conform.svg" alt="Confirmed Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">6</div>
+            <div class="stat-title">Confirmed Trips</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Trips -->
+      <div class="stat-card" data-filter="upcoming">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="upcoming.svg" alt="Upcoming Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">7</div>
+            <div class="stat-title">Upcoming Trips</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancelled Trips -->
+      <div class="stat-card" data-filter="cancelled">
+        <div class="stat-content">
+          <div class="stat-icon">
+            <img src="cancel.svg" alt="Cancelled Trips">
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">4</div>
+            <div class="stat-title">Cancelled Trips</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Modal for sensitive fields -->
+    <div class="modal" id="sensitive-modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Change Contact Information</h3>
+        <p class="modal-note">For security reasons, please verify your identity to change these details.</p>
+        <form id="sensitive-form">
+          <div class="form-group">
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" required>
+          </div>
+          <div class="form-group">
+            <label for="new-email">New Email</label>
+            <input type="email" id="new-email">
+          </div>
+          <div class="form-group">
+            <label for="new-phone">New Phone Number</label>
+            <input type="tel" id="new-phone">
+          </div>
+          <button type="submit" class="save-btn">Verify and Update</button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+  </div>
+  
+  <script src="myprofile.js"></script>
+</body>
+</html>

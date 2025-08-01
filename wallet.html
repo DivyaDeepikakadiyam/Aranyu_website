@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Wallet Pro</title>
+  <link rel="stylesheet" href="wallet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar would be here in your actual app -->
+    
+    <div class="main-content">
+      <div class="wallet-layout">
+        <!-- Left Column (70%) -->
+        <div class="wallet-left-column">
+          <!-- Wallet Header -->
+          <div class="wallet-header">
+            <div class="wallet-title">
+              <div class="wallet-icon">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <div class="wallet-title-text">
+                <h1>Travel Wallet Pro</h1>
+                <p>Your complete travel payment solution</p>
+              </div>
+            </div>
+            <div class="last-updated pulse">
+              <i class="fas fa-sync-alt"></i> Updated just now
+            </div>
+          </div>
+
+          <!-- Main Balance Card -->
+          <div class="balance-card">
+            <div class="balance-content">
+              <div class="balance-info">
+                <h2>Available Balance</h2>
+                <p class="amount">₹15,750.00</p>
+                <div class="balance-details">
+                  <div class="detail-item">
+                    <span><i class="fas fa-shoe-prints"></i> Step Rewards</span>
+                    <span class="reward">+₹250.00</span>
+                  </div>
+                  <div class="detail-item">
+                    <span><i class="fas fa-undo"></i> Pending Refunds</span>
+                    <span class="pending">₹1,200.00</span>
+                  </div>
+                </div>
+              </div>
+              <div class="wallet-image-container">
+                <img src="images/logo.png" alt="Travel Wallet" class="wallet-image">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Counter -->
+          <div class="step-counter">
+            <div class="step-header">
+              <div class="step-info">
+                <h3><i class="fas fa-walking"></i> Step Rewards</h3>
+                <p>Earn ₹1 for every 1,000 steps</p>
+              </div>
+              <div class="step-achieved">
+                <span class="steps-earned">₹8.54</span>
+                <span>earned today</span>
+              </div>
+            </div>
+            <div class="step-progress">
+              <div class="steps">
+                <span class="step-count">8,542</span>
+                <span>steps today</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 85%"></div>
+                </div>
+                <span class="progress-percent">85%</span>
+              </div>
+              <div class="step-reward">
+                <span>Next reward in 458 steps</span>
+                <i class="fas fa-gift"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+         
+      
+        
+          
+
+        <div class="wallet-right-column">
+  <!-- Icon Rewards Section at Top -->
+  <div class="icon-rewards-container">
+    <!-- Add Money -->
+    <div class="icon-card">
+      <div class="icon-circle">
+        <i class="fas fa-rupee-sign"></i>
+      </div>
+      <div class="icon-label">Add Money</div>
+    </div>
+    
+    <!-- Referral Earnings -->
+    <div class="icon-card">
+      <div class="icon-circle">
+        <i class="fas fa-user-friends"></i>
+      </div>
+      <div class="icon-label">Referral</div>
+    </div>
+    
+    <!-- Cashbacks -->
+    <div class="icon-card">
+      <div class="icon-circle">
+        <i class="fas fa-percentage"></i>
+      </div>
+      <div class="icon-label">Cashbacks</div>
+    </div>
+  </div>
+
+  <!-- Refunds Section Below -->
+  <div class="refunds-container">
+    <div class="section-header">
+      <h3><i class="fas fa-undo"></i> Recent Refunds</h3>
+      <p class="refunds-count">6 refunds total</p>
+    </div>
+    <div class="refunds-list" id="refundsList">
+      <!-- Refund items will be loaded here via JavaScript -->
+    </div>
+    <div class="pagination">
+      <button class="page-btn" id="prevPage" disabled>
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="page-numbers" id="pageNumbers"></div>
+      <button class="page-btn" id="nextPage">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+  <script src="wallet.js"></script>
+</body>
+</html>

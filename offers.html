@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Special Offers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="offers.css" />
+</head>
+<body>
+  <div class="offers-container">
+    <header class="offers-header">
+      <h1><i class="fas fa-tags"></i> Special Offers</h1>
+      <p>Limited-time deals and exclusive discounts</p>
+      <div class="offer-timer">
+        <div class="timer-box"><span id="days">03</span><small>Days</small></div>
+        <div class="timer-box"><span id="hours">12</span><small>Hours</small></div>
+        <div class="timer-box"><span id="minutes">45</span><small>Minutes</small></div>
+        <div class="timer-box"><span id="seconds">30</span><small>Seconds</small></div>
+      </div>
+      <button id="limited-offers-btn" class="limited-offers-btn blinking">
+        <i class="fas fa-hourglass-half"></i> View Limited Offers
+      </button>
+    </header>
+
+    
+    <div class="category-section" id="seasonal-offers">
+      <h2><i class="fas fa-sun"></i> Seasonal Offers</h2>
+      <div class="offers-grid">
+        <!-- Summer -->
+        <div class="offer-card">
+          <span class="offer-badge seasonal">Summer</span>
+          <div class="offer-image" style="background-image: url('./images/summer.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Summer Offer</h3>
+            <p class="offer-description">Exclusive summer rates at beach resorts</p>
+            <div class="offer-price">
+              <span class="current">$799</span>
+              <span class="original">$1100</span>
+              <span class="discount">27% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 08/31/2023</span>
+              <span><i class="fas fa-sun"></i> Summer Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Winter -->
+        <div class="offer-card">
+          <span class="offer-badge seasonal">Winter</span>
+          <div class="offer-image" style="background-image: url('./images/winter\ \(2\).jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Winter Offer</h3>
+            <p class="offer-description">5-day ski trip with equipment rental included</p>
+            <div class="offer-price">
+              <span class="current">$850</span>
+              <span class="original">$1200</span>
+              <span class="discount">29% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 02/28/2024</span>
+              <span><i class="fas fa-snowflake"></i> Winter Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Rainy -->
+        <div class="offer-card">
+          <span class="offer-badge seasonal">Rainy</span>
+          <div class="offer-image" style="background-image: url('./images/rainy.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Rainy Offer</h3>
+            <p class="offer-description">3-day nature retreat with monsoon views and spa</p>
+            <div class="offer-price">
+              <span class="current">$599</span>
+              <span class="original">$799</span>
+              <span class="discount">25% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 09/15/2024</span>
+              <span><i class="fas fa-cloud-rain"></i> Rainy Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section" id="festival-offers">
+      <h2><i class="fas fa-glass-cheers"></i> Festival Offers</h2>
+      <div class="offers-grid">
+        <!-- Diwali -->
+        <div class="offer-card">
+          <span class="offer-badge festival">Diwali</span>
+          <div class="offer-image" style="background-image: url('./images/diwali.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Diwali Special Package</h3>
+            <p class="offer-description">5-star luxury stay with festive dinners</p>
+            <div class="offer-price">
+              <span class="current">$699</span>
+              <span class="original">$999</span>
+              <span class="discount">30% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 11/15/2023</span>
+              <span><i class="fas fa-diya-lamp"></i> Diwali Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Pongal -->
+        <div class="offer-card">
+          <span class="offer-badge festival">Pongal</span>
+          <div class="offer-image" style="background-image: url('./images/pongal.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Pongal Celebration Package</h3>
+            <p class="offer-description">Village stay with traditional Pongal festivities</p>
+            <div class="offer-price">
+              <span class="current">$499</span>
+              <span class="original">$699</span>
+              <span class="discount">29% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 01/15/2024</span>
+              <span><i class="fas fa-seedling"></i> Pongal Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- New Year -->
+        <div class="offer-card">
+          <span class="offer-badge festival">New Year</span>
+          <div class="offer-image" style="background-image: url('./images/new\ year.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">New Year Celebration</h3>
+            <p class="offer-description">Luxury stay with gala dinner and fireworks</p>
+            <div class="offer-price">
+              <span class="current">$599</span>
+              <span class="original">$849</span>
+              <span class="discount">30% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 01/05/2024</span>
+              <span><i class="fas fa-glass-cheers"></i> New Year Special</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Limited Offers Section -->
+    <div class="category-section" id="limited-offers">
+      <h2><i class="fas fa-hourglass-half"></i> Limited Offers</h2>
+      <div class="offers-grid">
+        <!-- Flash Sale -->
+        <div class="offer-card">
+          <span class="offer-badge" data-badge="Limited">Limited</span>
+          <div class="offer-image" style="background-image: url('./images/pic2.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Flash Sale</h3>
+            <p class="offer-description">Book within next 2 hours for extra discount</p>
+            <div class="offer-price">
+              <span class="current">$599</span>
+              <span class="original">$999</span>
+              <span class="discount">40% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: Today</span>
+              <span><i class="fas fa-bolt"></i> Limited Time</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Last Minute -->
+        <div class="offer-card">
+          <span class="offer-badge" data-badge="Limited">Limited</span>
+          <div class="offer-image" style="background-image: url('./images/pic1.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Last Minute Deal</h3>
+            <p class="offer-description">Only 3 rooms left at this price</p>
+            <div class="offer-price">
+              <span class="current">$399</span>
+              <span class="original">$699</span>
+              <span class="discount">43% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: Tomorrow</span>
+              <span><i class="fas fa-exclamation-circle"></i> Few Left</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Early Bird -->
+        <div class="offer-card">
+          <span class="offer-badge" data-badge="Limited">Limited</span>
+          <div class="offer-image" style="background-image: url('./images/pic3.jpg')"></div>
+          <div class="offer-content">
+            <h3 class="offer-title">Early Bird Special</h3>
+            <p class="offer-description">Book before midnight for exclusive rates</p>
+            <div class="offer-price">
+              <span class="current">$499</span>
+              <span class="original">$799</span>
+              <span class="discount">38% OFF</span>
+            </div>
+            <div class="offer-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: Tonight</span>
+              <span><i class="fas fa-clock"></i> Ending Soon</span>
+            </div>
+            <button class="offer-cta">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Discount Offers -->
+    <div class="category-section" id="discount-offers">
+      <h2><i class="fas fa-percentage"></i> Discount Coupons</h2>
+      <div class="coupons-grid">
+        <!-- 30% OFF -->
+        <div class="coupon-card">
+          <div class="coupon-header">
+            <span class="coupon-value">30% OFF</span>
+            <span class="coupon-badge">Hotels</span>
+          </div>
+          <div class="coupon-body">
+            <p>Use code: <strong>HOTEL30</strong></p>
+            <p>Valid on all hotel bookings above $200</p>
+            <div class="coupon-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 12/31/2023</span>
+            </div>
+          </div>
+          <button class="coupon-cta">Copy Code</button>
+        </div>
+
+        <!-- 20% OFF -->
+        <div class="coupon-card">
+          <div class="coupon-header">
+            <span class="coupon-value">20% OFF</span>
+            <span class="coupon-badge">Dining</span>
+          </div>
+          <div class="coupon-body">
+            <p>Use code: <strong>EAT20</strong></p>
+            <p>Valid at participating restaurants</p>
+            <div class="coupon-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 10/31/2023</span>
+            </div>
+          </div>
+          <button class="coupon-cta">Copy Code</button>
+        </div>
+
+        <!-- 15% OFF -->
+        <div class="coupon-card">
+          <div class="coupon-header">
+            <span class="coupon-value">15% OFF</span>
+            <span class="coupon-badge">Activities</span>
+          </div>
+          <div class="coupon-body">
+            <p>Use code: <strong>FUN15</strong></p>
+            <p>Valid on all tours and activities</p>
+            <div class="coupon-meta">
+              <span><i class="far fa-calendar-alt"></i> Expires: 11/30/2023</span>
+            </div>
+          </div>
+          <button class="coupon-cta">Copy Code</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter">
+      <h2><i class="fas fa-envelope"></i> Get Exclusive Offers</h2>
+      <p>Subscribe to our newsletter for special deals not shown on our website</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="offers.js" defer></script>
+</body>
+</html>

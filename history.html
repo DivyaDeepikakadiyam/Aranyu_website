@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel History</title>
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>My Travel History</h1>
+                <p>Your completed adventures around the world</p>
+            </div>
+            <div class="view-toggle">
+                <button id="grid-view-btn" class="active"><i class="fas fa-th"></i> Grid</button>
+                <button id="table-view-btn"><i class="fas fa-table"></i> Table</button>
+            </div>
+        </header>
+
+        <div class="filter-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search trips...">
+            </div>
+            <!-- <select id="year-filter">
+                <option value="all">All Years</option>
+            </select> -->
+        </div>
+       
+        <div class="trips-container" id="trips-container">
+            <!-- Trips will be populated by JavaScript -->
+        </div>
+
+        <div class="trips-table-container" id="trips-table-container" style="display: none;">
+            <table id="trips-table">
+                <thead>
+                    <tr>
+                        <th>Destination</th>
+                        <th>Rating</th>
+                        <th>Discription</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="history.js" defer></script>
+</body>
+</html>

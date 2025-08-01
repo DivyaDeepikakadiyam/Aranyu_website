@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packages - Aranyu</title>
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel = "stylesheet" href="./header.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="listing-main">
+        <div class="listing-header">
+            <h1>Andhra Pradesh Travel Packages</h1>
+            <p>Explore our curated travel experiences</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="package-search" placeholder="Search packages...">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="listing-grid" id="packages-container">
+            <!-- Packages will load here -->
+        </div>
+    </main>
+
+    <footer class="aranyu-footer">
+        <!-- Footer content -->
+    </footer>
+
+    <script src="./fetchheader.js"></script>
+    <script src="./package.js" type="module"></script>
+    <script src="./fetchfooter.js"></script>
+</body>
+</html>
